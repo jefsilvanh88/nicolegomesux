@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Blocos · Nicole Karolyne (referência interna)</title>
+<!-- Página de referência interna — não indexar -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system.css">
+<style>
+  /* Catálogo: cromo em volta dos blocos reais */
+  body { padding-bottom: 80px; }
+  .doc-head { max-width: var(--max); margin: 0 auto; padding: 96px var(--pad) 32px; }
+  .doc-head h1 { font-family: var(--font-display); font-weight: var(--w-thin); font-size: clamp(32px,5vw,56px); letter-spacing: -.03em; line-height: 1.05; }
+  .doc-head p { font-family: var(--font-body); font-weight: var(--w-light); color: var(--text-2); max-width: 560px; margin-top: 16px; line-height: 1.7; }
+  .toc { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { font-family: var(--font-body); font-size: 12px; color: var(--accent-text); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 5px 14px; }
+  .toc a:hover { border-color: var(--accent); }
+
+  .block { max-width: var(--max); margin: 0 auto; padding: 48px var(--pad); border-top: 1px solid var(--border); }
+  .block__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+  .block__name { font-family: var(--font-display); font-size: 20px; font-weight: var(--w-light); color: var(--text); }
+  .block__id { font-family: monospace; font-size: 11px; color: var(--text-muted); }
+  .block__use { font-family: var(--font-body); font-size: 13px; font-weight: var(--w-light); color: var(--text-2); max-width: 640px; line-height: 1.6; margin-bottom: 28px; }
+  .block__demo { } /* o bloco real renderiza aqui */
+  /* demos que precisam de fundo herdam via wrapper */
+  .demo-band { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  .demo-band .layout-2col, .demo-band .intro-wrap { padding-block: 40px; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav is-bordered" aria-label="Principal">
+  <a class="nav-logo" href="index.html">Nicole Karolyne</a>
+  <a class="nav-back" href="case-template.html">Template completo</a>
+</nav>
+
+<header class="doc-head">
+  <h1>Biblioteca de blocos</h1>
+  <p>Componentes reutilizáveis dos cases. Todos usam <code>design-system.css</code>. Copie o markup de qualquer bloco para montar um case em qualquer formato — estudo curto, galeria, guideline de tom, dialogue design. Cada bloco indica <strong>quando usar</strong>.</p>
+</header>
+
+<nav class="toc" aria-label="Índice de blocos">
+  <a href="#hero">Hero</a>
+  <a href="#meta">Meta</a>
+  <a href="#intro">Intro</a>
+  <a href="#section">Seção numerada</a>
+  <a href="#stats">Métricas</a>
+  <a href="#ba">Antes/Depois</a>
+  <a href="#process">Lista numerada</a>
+  <a href="#highlight">Destaque</a>
+  <a href="#quote">Citação</a>
+  <a href="#image">Imagem</a>
+  <a href="#gallery">Galeria</a>
+  <a href="#twoup">Duas colunas</a>
+  <a href="#deliverables">Entregáveis</a>
+  <a href="#cta">CTA</a>
+</nav>
+
+<!-- ░░░ HERO ░░░ -->
+<section class="block" id="hero">
+  <div class="block__head"><span class="block__name">Hero</span><span class="block__id">.case-hero (page-scoped) + .meta-row</span></div>
+  <p class="block__use">Abertura de todo case: contexto (eyebrow), título-resultado, subtítulo e a fila de fatos. O <code>.case-hero</code> mora no &lt;style&gt; da página do case; <code>.meta-row</code> vem do design system.</p>
+  <div class="block__demo">
+    <p class="eyebrow eyebrow--rule">Renner · App · iOS/Android</p>
+    <h2 style="font-family:var(--font-display);font-weight:200;font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;margin:24px 0 16px;max-width:680px;">Microcopy que reduziu o abandono no cadastro</h2>
+    <p style="font-family:var(--font-body);font-weight:300;color:var(--text-2);max-width:520px;line-height:1.8;margin-bottom:32px;">Reescrita das mensagens de erro e ajuda do fluxo de cadastro, com testes de compreensão.</p>
+    <div class="meta-row">
+      <div class="meta-item"><div class="meta-label">Papel</div><div class="meta-value">Content Designer</div></div>
+      <div class="meta-item"><div class="meta-label">Plataforma</div><div class="meta-value">App</div></div>
+      <div class="meta-item"><div class="meta-label">Escopo</div><div class="meta-value">Microcopy</div></div>
+      <div class="meta-item"><div class="meta-label">Período</div><div class="meta-value">2024</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ META ░░░ -->
+<section class="block" id="meta">
+  <div class="block__head"><span class="block__name">Meta row</span><span class="block__id">.meta-row · .meta-item</span></div>
+  <p class="block__use">Fatos do projeto em linha. Use 2–5 itens. Empilha sozinho no mobile.</p>
+  <div class="block__demo">
+    <div class="meta-row">
+      <div class="meta-item"><div class="meta-label">Cliente</div><div class="meta-value">Santander</div></div>
+      <div class="meta-item"><div class="meta-label">Tipo</div><div class="meta-value">Dialogue Design</div></div>
+      <div class="meta-item"><div class="meta-label">Ano</div><div class="meta-value">2022</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ INTRO ░░░ -->
+<section class="block" id="intro">
+  <div class="block__head"><span class="block__name">Intro / Contexto</span><span class="block__id">.band--raised &gt; .intro-wrap &gt; .intro-body</span></div>
+  <p class="block__use">Parágrafos grandes na display (Bricolage Grotesque) para situar produto e problema antes das seções numeradas.</p>
+  <div class="block__demo demo-band band band--raised">
+    <div class="intro-wrap">
+      <p class="eyebrow" style="margin-bottom:24px;">Contexto</p>
+      <p class="intro-body">O app da Renner concentra catálogo, sacola e cartão. No fluxo de cadastro, as mensagens de erro eram genéricas — <strong>"Erro ao processar"</strong> — e empurravam a pessoa para o suporte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ SECTION ░░░ -->
+<section class="block" id="section">
+  <div class="block__head"><span class="block__name">Seção numerada</span><span class="block__id">.layout-2col · .section-title · .section-body</span></div>
+  <p class="block__use">A unidade base do case (Desafio, Processo, Solução, Impacto). Coluna lateral fica sticky no desktop. Combine com qualquer bloco abaixo dentro da coluna de conteúdo.</p>
+  <div class="block__demo demo-band band">
+    <div class="layout-2col">
+      <div class="layout-2col__aside"><p class="eyebrow" style="margin-bottom:8px;">Desafio</p><p class="section-num">01</p></div>
+      <div>
+        <h3 class="section-title">Erros que não diziam o que fazer</h3>
+        <div class="section-body"><p>As mensagens descreviam o sistema, não a ação. Sem próximo passo, a pessoa abandonava o fluxo ou abria chamado.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ STATS ░░░ -->
+<section class="block" id="stats">
+  <div class="block__head"><span class="block__name">Métricas</span><span class="block__id">.stat-grid · .stat</span></div>
+  <p class="block__use">Resultados em números. Auto-ajusta a quantidade de colunas. Só use com dados reais.</p>
+  <div class="block__demo">
+    <div class="stat-grid">
+      <div class="stat"><div class="stat__num">−34%</div><p class="stat__label">chamados de suporte no fluxo de cadastro</p></div>
+      <div class="stat"><div class="stat__num">+12pp</div><p class="stat__label">conclusão do cadastro</p></div>
+      <div class="stat"><div class="stat__num">3</div><p class="stat__label">tribos adotaram o padrão</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ BEFORE/AFTER ░░░ -->
+<section class="block" id="ba">
+  <div class="block__head"><span class="block__name">Antes / Depois</span><span class="block__id">.before-after · .ba-col</span></div>
+  <p class="block__use">O coração de um case de escrita: copy original vs. reescrito, com o "por quê". Repita quantas vezes precisar.</p>
+  <div class="block__demo">
+    <div class="before-after">
+      <div class="ba-col"><p class="ba-label before">Antes</p><p class="ba-text">"Erro ao processar sua solicitação."</p></div>
+      <div class="ba-col"><p class="ba-label after">Depois</p><p class="ba-text">"Não conseguimos validar seu CPF. Confira os números e tente de novo."</p><p class="ba-note"><strong>Por quê:</strong> nomeia a causa e dá o próximo passo, sem culpar a pessoa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ PROCESS / NUM LIST ░░░ -->
+<section class="block" id="process">
+  <div class="block__head"><span class="block__name">Lista numerada (processo / timeline / aprendizados)</span><span class="block__id">.num-list · .num-list__item</span></div>
+  <p class="block__use">Um bloco para três usos: etapas do processo (números plum), aprendizados ou timeline (use <code>.num-list__n--muted</code> ou datas no lugar do número).</p>
+  <div class="block__demo">
+    <ol class="num-list">
+      <li class="num-list__item"><span class="num-list__n">01</span><p class="num-list__body"><strong>Imersão.</strong> Mapeei todas as telas de erro do fluxo com Produto e Suporte.</p></li>
+      <li class="num-list__item"><span class="num-list__n">02</span><p class="num-list__body"><strong>Testes de compreensão.</strong> Validei 3 versões com pessoas usuárias reais.</p></li>
+      <li class="num-list__item"><span class="num-list__n num-list__n--muted">jul/24</span><p class="num-list__body"><strong>Timeline.</strong> Mesma estrutura, trocando número por data.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ░░░ HIGHLIGHT ░░░ -->
+<section class="block" id="highlight">
+  <div class="block__head"><span class="block__name">Caixa de destaque</span><span class="block__id">.hl-box · .hl-label · .hl-body</span></div>
+  <p class="block__use">Isola a questão central, uma diretriz ou o principal resultado. Fundo tint.</p>
+  <div class="block__demo">
+    <div class="hl-box">
+      <p class="hl-label">A questão central</p>
+      <p class="hl-body">Como transformar erros em orientação sem deixar o texto longo demais para a tela?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ QUOTE ░░░ -->
+<section class="block" id="quote">
+  <div class="block__head"><span class="block__name">Citação / Depoimento</span><span class="block__id">.pullquote · .pullquote__cite</span></div>
+  <p class="block__use">Frase de stakeholder, princípio do projeto ou depoimento. Centralize ou alinhe à esquerda.</p>
+  <div class="block__demo">
+    <blockquote class="pullquote">"O texto bom é o que ninguém percebe — só sente que foi fácil."<cite class="pullquote__cite">— Princípio que guiou o projeto</cite></blockquote>
+  </div>
+</section>
+
+<!-- ░░░ IMAGE ░░░ -->
+<section class="block" id="image">
+  <div class="block__head"><span class="block__name">Imagem com legenda</span><span class="block__id">figure &gt; .ph[.ph-h*] + .figure-caption</span></div>
+  <p class="block__use">Troque <code>.ph</code> por <code>&lt;img&gt;</code> em produção. Alturas: ph-h160/200/260/320/400. Sempre com legenda e alt.</p>
+  <div class="block__demo">
+    <figure>
+      <div class="ph ph-h260"><span class="ph-label">Frame do Figma</span><span class="ph-note">solucao.png · 1600×520</span></div>
+      <figcaption class="figure-caption">Tela de erro depois da reescrita, anotada com as decisões de copy.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ░░░ GALLERY ░░░ -->
+<section class="block" id="gallery">
+  <div class="block__head"><span class="block__name">Galeria 2-up</span><span class="block__id">.grid-2 (vira 1 coluna no mobile)</span></div>
+  <p class="block__use">Pares de telas ou detalhes. Para 3+, repita .grid-2 ou use várias figuras.</p>
+  <div class="block__demo">
+    <div class="grid-2">
+      <div class="ph ph-h200"><span class="ph-label">Detalhe 01</span></div>
+      <div class="ph ph-h200"><span class="ph-label">Detalhe 02</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ TWO-UP TEXT ░░░ -->
+<section class="block" id="twoup">
+  <div class="block__head"><span class="block__name">Duas colunas de texto</span><span class="block__id">.grid-2 + .section-body</span></div>
+  <p class="block__use">Compare abordagens, princípios ou prós/contras lado a lado.</p>
+  <div class="block__demo">
+    <div class="grid-2">
+      <div class="section-body"><p><strong>Tom no app.</strong> Direto e prático — a pessoa quer resolver e sair.</p></div>
+      <div class="section-body"><p><strong>Tom no atendimento.</strong> Empático e acolhedor — há uma pessoa do outro lado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ DELIVERABLES ░░░ -->
+<section class="block" id="deliverables">
+  <div class="block__name" style="margin-bottom:8px;">Entregáveis / Tags</div>
+  <p class="block__use">Lista do que foi produzido ou das disciplinas. Use <code>.skills</code> + <code>.skill</code> (pílulas) ou <code>.tag-row</code> + <code>.tag</code> (inline com ponto).</p>
+  <div class="block__demo">
+    <ul class="skills" style="margin-bottom:20px;">
+      <li class="skill">Manual de Tom e Voz</li>
+      <li class="skill">Vocabulário Controlado</li>
+      <li class="skill">Biblioteca de microcopy</li>
+    </ul>
+    <div class="tag-row"><span class="tag">Tom e Voz</span><span class="tag">Microcopy</span><span class="tag">Testes</span></div>
+  </div>
+</section>
+
+<!-- ░░░ CTA ░░░ -->
+<section class="block" id="cta">
+  <div class="block__head"><span class="block__name">CTA de fim de case</span><span class="block__id">.cta-band · .btn-primary · .btn-ghost</span></div>
+  <p class="block__use">Fecho de todo case. Opcional: <code>.cta-band__nav</code> apontando para o próximo case.</p>
+  <div class="block__demo">
+    <div class="cta-band" style="border-radius:var(--radius);">
+      <p class="cta-band__nav">Próximo case → Guia de Redação · Compass</p>
+      <h3 class="cta-band__title">Viu algo que te interessa?</h3>
+      <div class="cta-band__links">
+        <a class="btn-primary" href="mailto:nkarolyneg@gmail.com">Entrar em contato</a>
+        <a class="btn-ghost" href="index.html">← Voltar ao portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

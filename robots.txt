@@ -1,0 +1,7 @@
+# Nicole Karolyne Gomes — portfólio
+# TODO: confirme o domínio real na linha Sitemap abaixo.
+User-agent: *
+Allow: /
+Disallow: /case-blocks.html
+
+Sitemap: https://nicolekarolyne.com.br/sitemap.xml

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tema: aplica antes do paint (sem flash). Escolha do usuário > sistema. -->
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<!-- ════════════════════════════════════════════════════════════════════════
+     CASE TEMPLATE · Nicole Karolyne
+     Importa design-system.css (fonte única de tokens e componentes).
+     Esta é a composição PADRÃO de um case. Para montar cases de outros
+     formatos (estudo curto, galeria, guideline, dialogue design), copie blocos
+     de case-blocks.html — todos usam as mesmas classes deste arquivo.
+
+     Para criar um case real:
+       1. Duplique este arquivo: case-01.html, case-02.html, …
+       2. Preencha os [PLACEHOLDERS] e troque a URL base nos metas.
+       3. Remova as seções que não usar; adicione blocos de case-blocks.html.
+       4. Adicione o link em sitemap.xml e troque "Em breve" por "Ver case →"
+          no card correspondente em index.html.
+═════════════════════════════════════════════════════════════════════════ -->
+
+<!-- ════════ SEO / META (preencher por case) ════════ -->
+<title>[Título do Case] · Nicole Karolyne</title>
+<meta name="description" content="[Resumo do case em ~155 caracteres: produto, desafio de conteúdo e resultado.]">
+<meta name="author" content="Nicole Karolyne Gomes Rosa">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://nicolekarolyne.com.br/case-XX.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicole Karolyne Gomes">
+<meta property="og:title" content="[Título do Case] · Nicole Karolyne">
+<meta property="og:description" content="[Resumo do case]">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://nicolekarolyne.com.br/case-XX.html">
+<meta property="og:image" content="https://nicolekarolyne.com.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nicolekarolyne.com.br/og-image.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="design-system.css">
+
+<!-- Structured data: case como CreativeWork, autoria Person -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "[Título do Case]",
+  "headline": "[Título do Case]",
+  "about": "[Tema do case: ex. UX Writing, Tom de Voz]",
+  "inLanguage": "pt-BR",
+  "url": "https://nicolekarolyne.com.br/case-XX.html",
+  "author": {
+    "@type": "Person",
+    "name": "Nicole Karolyne Gomes Rosa",
+    "url": "https://nicolekarolyne.com.br/",
+    "jobTitle": "Content Designer & UX Writer"
+  },
+  "publisher": { "@type": "Person", "name": "Nicole Karolyne Gomes Rosa" }
+}
+</script>
+
+<style>
+  /* ── PAGE-SCOPED (case hero + intro; tokens do design-system.css) ── */
+  .case-hero { padding: 160px var(--pad) 96px; background: var(--bg-raised); border-bottom: 1px solid var(--border); }
+  .case-hero__inner { max-width: var(--max); margin: 0 auto; }
+  .case-hero__title { font-family: var(--font-display); font-size: clamp(34px, 4.5vw, 60px); font-weight: var(--w-thin); line-height: 1.1; letter-spacing: -.02em; color: var(--text); max-width: 680px; margin: 32px 0 24px; }
+  .case-hero__sub { font-size: 16px; font-weight: var(--w-light); color: var(--text-2); max-width: 520px; line-height: 1.8; margin-bottom: 52px; }
+  .intro-wrap { max-width: var(--max); margin: 0 auto; padding: 88px var(--pad); }
+  .intro-body { font-family: var(--font-display); font-size: clamp(18px, 2vw, 22px); font-weight: var(--w-thin); line-height: 1.75; color: var(--text); max-width: 680px; }
+  .intro-body strong { font-weight: var(--w-reg); }
+  .intro-body + .intro-body { margin-top: 20px; }
+  .intro-note { font-family: var(--font-body); font-size: 12px; font-weight: var(--w-light); font-style: italic; color: var(--text-muted); padding-left: 16px; border-left: 2px solid var(--border-strong); line-height: 1.65; margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+<nav class="site-nav is-bordered" aria-label="Principal">
+  <a class="nav-logo" href="index.html" aria-label="Nicole Karolyne — voltar ao portfolio">Nicole Karolyne</a>
+  <div class="nav-right">
+    <a class="nav-back" href="index.html">Voltar</a>
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+      <span class="theme-toggle__icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- ════════ HERO ════════ -->
+<header class="case-hero">
+  <div class="case-hero__inner">
+    <p class="eyebrow eyebrow--rule">[Empresa] · [Produto] · [Plataforma]</p>
+    <h1 class="case-hero__title">[Título do case: o desafio ou a solução em uma linha]</h1>
+    <p class="case-hero__sub">[Descrição curta: qual era o problema de conteúdo e qual foi a abordagem.]</p>
+
+    <div class="meta-row">
+      <div class="meta-item"><div class="meta-label">Papel</div><div class="meta-value">[UX Writer / Content Designer]</div></div>
+      <div class="meta-item"><div class="meta-label">Plataforma</div><div class="meta-value">[App / Web / B2B]</div></div>
+      <div class="meta-item"><div class="meta-label">Escopo</div><div class="meta-value">[Onboarding / Microcopy / Tom de Voz]</div></div>
+      <div class="meta-item"><div class="meta-label">Período</div><div class="meta-value">[Mês Ano – Mês Ano]</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ INTRO / CONTEXTO ════════ -->
+<div class="band band--raised">
+  <div class="intro-wrap">
+    <p class="eyebrow mt-12" style="margin-bottom:32px;">Contexto</p>
+    <p class="intro-body">[Parágrafo 1: contexto do produto. O que é? Quem usa? Qual era a situação antes?]</p>
+    <p class="intro-body">[Parágrafo 2: o problema de conteúdo. Por que o texto existente atrapalhava? Qual o impacto na pessoa usuária?]</p>
+    <!-- <p class="intro-note">Por confidencialidade, alguns detalhes foram omitidos ou alterados.</p> -->
+  </div>
+</div>
+
+<!-- ════════ 01 — DESAFIO ════════ -->
+<div class="band">
+  <div class="layout-2col">
+    <div class="layout-2col__aside">
+      <p class="eyebrow" style="margin-bottom:8px;">Desafio</p>
+      <p class="section-num">01</p>
+    </div>
+    <div>
+      <h2 class="section-title">[Qual era o problema de conteúdo a resolver]</h2>
+      <div class="section-body">
+        <p>[Quem eram as pessoas afetadas? Qual era o texto problemático? Quais as constraints — tom de marca, legibilidade, prazo?]</p>
+        <p>[O que tornava o problema difícil? Quais os trade-offs?]</p>
+      </div>
+      <div class="hl-box mt-28">
+        <p class="hl-label">A questão central</p>
+        <p class="hl-body">[A pergunta de conteúdo em uma frase — ex: "Como reescrever as mensagens de erro para reduzir abandono sem perder clareza?"]</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ 02 — PROCESSO (tint) ════════ -->
+<div class="band band--tint">
+  <div class="layout-2col">
+    <div class="layout-2col__aside">
+      <p class="eyebrow" style="margin-bottom:8px;">Processo</p>
+      <p class="section-num">02</p>
+    </div>
+    <div>
+      <h2 class="section-title">[Como foi o processo de pesquisa e escrita]</h2>
+      <div class="section-body"><p>[Com quem colaborou — designers, PMs, devs? Quais métodos usou?]</p></div>
+
+      <ol class="num-list mt-24">
+        <li class="num-list__item"><span class="num-list__n">01</span><p class="num-list__body"><strong>[Etapa 1 — Imersão no produto]</strong> — [o que fez, o que descobriu]</p></li>
+        <li class="num-list__item"><span class="num-list__n">02</span><p class="num-list__body"><strong>[Etapa 2 — Análise do texto atual]</strong> — [mapeamento do copy, problemas, padrões]</p></li>
+        <li class="num-list__item"><span class="num-list__n">03</span><p class="num-list__body"><strong>[Etapa 3 — Benchmarking]</strong> — [referências analisadas, o que foi relevante]</p></li>
+        <li class="num-list__item"><span class="num-list__n">04</span><p class="num-list__body"><strong>[Etapa 4 — Iterações de escrita]</strong> — [versões, feedback, solução final]</p></li>
+      </ol>
+
+      <figure class="mt-32">
+        <div class="ph ph-h260"><span class="ph-label">[Imagem do processo]</span><span class="ph-note">ex: mapeamento.png · 1600×520</span></div>
+        <figcaption class="figure-caption">[Legenda: o que a imagem mostra.]</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ANTES / DEPOIS ════════ -->
+<div class="band">
+  <div class="layout-2col">
+    <div class="layout-2col__aside">
+      <p class="eyebrow" style="margin-bottom:8px;">Comparação</p>
+      <p class="section-num num-list__n--muted">—</p>
+    </div>
+    <div>
+      <h2 class="section-title">Antes e depois</h2>
+      <div class="section-body"><p>[Que tela / momento da jornada / elemento de copy está sendo comparado.]</p></div>
+
+      <div class="before-after mt-28">
+        <div class="ba-col"><p class="ba-label before">Antes</p><p class="ba-text">"[Texto original, como aparecia no produto]"</p></div>
+        <div class="ba-col"><p class="ba-label after">Depois</p><p class="ba-text">"[Texto reescrito por Nicole]"</p><p class="ba-note"><strong>Por quê:</strong> [decisão de escrita — qual problema resolve, qual princípio seguiu]</p></div>
+      </div>
+      <div class="before-after mt-12">
+        <div class="ba-col"><p class="ba-label before">Antes</p><p class="ba-text">"[Texto original 02]"</p></div>
+        <div class="ba-col"><p class="ba-label after">Depois</p><p class="ba-text">"[Texto reescrito 02]"</p><p class="ba-note"><strong>Por quê:</strong> [decisão 02]</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ 03 — SOLUÇÃO ════════ -->
+<div class="band band--raised">
+  <div class="layout-2col">
+    <div class="layout-2col__aside">
+      <p class="eyebrow" style="margin-bottom:8px;">Solução</p>
+      <p class="section-num">03</p>
+    </div>
+    <div>
+      <h2 class="section-title">[A solução de conteúdo entregue]</h2>
+      <div class="section-body">
+        <p>[O que foi entregue e em que formato — guia de tom, copy de telas, framework de microcopy.]</p>
+        <p>[Como foi apresentado e aprovado? O que foi implementado?]</p>
+      </div>
+      <figure class="mt-32">
+        <div class="ph ph-h400"><span class="ph-label">[Solução principal — screenshot / frame do Figma]</span><span class="ph-note">ex: solucao.png · 1600×900</span></div>
+        <figcaption class="figure-caption">[Legenda da imagem principal.]</figcaption>
+      </figure>
+      <div class="grid-2 mt-12">
+        <div class="ph ph-h260"><span class="ph-label">[Detalhe 01]</span></div>
+        <div class="ph ph-h260"><span class="ph-label">[Detalhe 02]</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ 04 — IMPACTO ════════ -->
+<div class="band">
+  <div class="layout-2col">
+    <div class="layout-2col__aside">
+      <p class="eyebrow" style="margin-bottom:8px;">Impacto</p>
+      <p class="section-num">04</p>
+    </div>
+    <div>
+      <h2 class="section-title">[O que mudou depois da entrega]</h2>
+      <div class="section-body">
+        <p>[Métricas — conversão, NPS, taxa de erro, abandono — ou impacto qualitativo: feedback, adoção pela equipe.]</p>
+        <p>[Gerou algo além do escopo? Foi replicado? Virou padrão?]</p>
+      </div>
+
+      <!-- Métricas (opcional — remova se não houver números) -->
+      <div class="stat-grid mt-28">
+        <div class="stat"><div class="stat__num">—%</div><p class="stat__label">[Métrica 1]</p></div>
+        <div class="stat"><div class="stat__num">—</div><p class="stat__label">[Métrica 2]</p></div>
+        <div class="stat"><div class="stat__num">—</div><p class="stat__label">[Métrica 3]</p></div>
+      </div>
+
+      <div class="hl-box mt-24">
+        <p class="hl-label">Principal resultado</p>
+        <p class="hl-body">[O resultado mais impactante em uma frase.]</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ APRENDIZADOS (tint) ════════ -->
+<div class="band band--tint" style="border-top:1px solid var(--tint-border);">
+  <div class="layout-2col">
+    <div class="layout-2col__aside"><p class="eyebrow">Reflexão</p></div>
+    <div>
+      <h2 class="section-title">Aprendizados</h2>
+      <ol class="num-list mt-24">
+        <li class="num-list__item"><span class="num-list__n num-list__n--muted">01</span><p class="num-list__body"><strong>[Aprendizado 01].</strong> [o que esse projeto ensinou]</p></li>
+        <li class="num-list__item"><span class="num-list__n num-list__n--muted">02</span><p class="num-list__body"><strong>[Aprendizado 02].</strong> [descrição]</p></li>
+        <li class="num-list__item"><span class="num-list__n num-list__n--muted">03</span><p class="num-list__body"><strong>[Aprendizado 03].</strong> [descrição]</p></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CTA ════════ -->
+<div class="cta-band">
+  <!-- <p class="cta-band__nav">Próximo case → [Título]</p> -->
+  <h2 class="cta-band__title">Viu algo que te interessa?</h2>
+  <div class="cta-band__links">
+    <a class="btn-primary" href="mailto:nkarolyneg@gmail.com">Entrar em contato</a>
+    <a class="btn-ghost" href="index.html">← Voltar ao portfolio</a>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <span class="footer-copy">© 2025 Nicole Karolyne Gomes</span>
+  <a class="footer-back" href="index.html">← Voltar ao portfolio</a>
+</footer>
+
+<script>
+/* Theme toggle — persiste escolha, atualiza aria + theme-color */
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('[data-theme-toggle]');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    if (btn) btn.setAttribute('aria-pressed', String(t === 'dark'));
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#141019' : '#FAF8F5');
+  }
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if (btn) btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+
+</body>
+</html>

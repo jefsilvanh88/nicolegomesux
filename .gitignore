@@ -1,0 +1,9 @@
+# sistema
+.DS_Store
+
+# skills locais / ferramentas (não fazem parte do site)
+.agents/
+skills-lock.json
+
+# assets não usados no site
+Profile.pdf

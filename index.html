@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tema: aplica antes do paint (sem flash). Escolha do usuário > sistema. -->
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<!-- ════════ SEO / META ════════
+     TODO: troque a URL base abaixo pelo domínio real (canonical, OG, sitemap). -->
+<title>Nicole Karolyne Gomes · Content Designer & UX Writer</title>
+<meta name="description" content="Portfólio de Nicole Karolyne Gomes, Content Designer e UX Writer na Lojas Renner. Tom e voz, microcopy e estratégia de conteúdo para produtos digitais no varejo.">
+<meta name="author" content="Nicole Karolyne Gomes Rosa">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://nicolekarolyne.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicole Karolyne Gomes">
+<meta property="og:title" content="Nicole Karolyne Gomes · Content Designer & UX Writer">
+<meta property="og:description" content="Tom e voz, microcopy e estratégia de conteúdo para produtos digitais. Content Designer na Lojas Renner.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://nicolekarolyne.com.br/">
+<meta property="og:image" content="https://nicolekarolyne.com.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nicole Karolyne Gomes — Content Designer & UX Writer">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nicole Karolyne Gomes · Content Designer & UX Writer">
+<meta name="twitter:description" content="Tom e voz, microcopy e estratégia de conteúdo para produtos digitais.">
+<meta name="twitter:image" content="https://nicolekarolyne.com.br/og-image.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="design-system.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nicole Karolyne Gomes Rosa",
+  "givenName": "Nicole",
+  "familyName": "Gomes Rosa",
+  "jobTitle": "Content Designer & UX Writer",
+  "url": "https://nicolekarolyne.com.br/",
+  "image": "https://nicolekarolyne.com.br/og-image.png",
+  "email": "mailto:nkarolyneg@gmail.com",
+  "worksFor": { "@type": "Organization", "name": "Lojas Renner S.A." },
+  "address": { "@type": "PostalAddress", "addressLocality": "Novo Hamburgo", "addressRegion": "RS", "addressCountry": "BR" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "PUCRS — User Experience Design and Beyond" },
+    { "@type": "CollegeOrUniversity", "name": "Universidade Luterana do Brasil — Letras" }
+  ],
+  "knowsLanguage": ["pt-BR", "en"],
+  "knowsAbout": ["Content Design", "UX Writing", "Tom e Voz", "Microcopy", "Estratégia de Conteúdo", "Arquitetura de Informação", "Conteúdo Acessível"],
+  "sameAs": ["https://www.linkedin.com/in/nicole-karolyne-gomes/"]
+}
+</script>
+
+<style>
+  /* ═══════════ HOME · VISUAL BOLD EDITORIAL (page-scoped; tokens do DS) ═══════════ */
+  .wide { max-width: var(--max-wide); margin-inline: auto; padding-inline: var(--pad); }
+
+  /* ── HERO ── */
+  .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: space-between;
+          padding: clamp(96px, 12vh, 150px) 0 clamp(40px, 6vh, 72px); }
+  .hero__top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .hero__avail { font-family: var(--font-body); font-size: 11px; font-weight: var(--w-med); letter-spacing: .06em;
+    text-transform: uppercase; color: var(--text-2); display: inline-flex; align-items: center; gap: 9px; }
+  .hero__avail .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .hero__title { font-family: var(--font-display); font-weight: var(--w-bold);
+    font-size: clamp(52px, 11.5vw, 168px); line-height: .9; letter-spacing: -.04em;
+    color: var(--text); margin: clamp(40px, 8vh, 96px) 0; max-width: 14ch; }
+  .hero__title em { font-style: italic; font-weight: var(--w-bold); color: var(--accent); }
+  .hero__foot { display: grid; gap: 28px; align-items: end; }
+  @media (min-width: 760px) { .hero__foot { grid-template-columns: 1fr auto; gap: 56px; } }
+  .hero__sub { font-family: var(--font-body); font-size: clamp(15px, 1.6vw, 18px); font-weight: var(--w-light);
+    color: var(--text-2); max-width: 460px; line-height: 1.7; }
+
+  /* ── WORK (linhas-índice grandes, varredura plum no hover) ── */
+  .work { padding: clamp(64px, 10vh, 120px) 0; }
+  .work__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding-bottom: 24px; margin-bottom: 4px; }
+  .work-row { display: grid; grid-template-columns: clamp(46px, 5vw, 88px) 1fr auto;
+    gap: clamp(16px, 3vw, 48px); align-items: center; text-decoration: none;
+    padding: clamp(26px, 3.6vw, 48px) clamp(16px, 2vw, 28px); margin-inline: calc(clamp(16px, 2vw, 28px) * -1);
+    border-top: 1px solid var(--line-mid, var(--border-strong)); border-radius: var(--radius);
+    transition: background var(--dur) var(--ease); position: relative; }
+  .work-row:last-of-type { border-bottom: 1px solid var(--border-strong); }
+  .work-row__num { font-family: var(--font-display); font-weight: var(--w-thin);
+    font-size: clamp(26px, 3vw, 44px); color: var(--accent); line-height: 1; letter-spacing: -.02em;
+    transition: color var(--dur) var(--ease); }
+  .work-row__title { font-family: var(--font-display); font-weight: var(--w-bold);
+    font-size: clamp(23px, 3vw, 44px); line-height: 1.05; letter-spacing: -.025em; color: var(--text);
+    transition: color var(--dur) var(--ease); }
+  .work-row__desc { font-family: var(--font-body); font-size: 14px; font-weight: var(--w-light);
+    color: var(--text-2); line-height: 1.6; margin-top: 12px; max-width: 52ch;
+    transition: color var(--dur) var(--ease); }
+  .work-row__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; text-align: right; }
+  .work-row__ctx, .work-row__year { font-family: var(--font-body); font-size: 11px; font-weight: var(--w-reg);
+    letter-spacing: .04em; color: var(--text-muted); transition: color var(--dur) var(--ease); white-space: nowrap; }
+  .work-row__soon { font-family: var(--font-body); font-size: 10px; font-weight: var(--w-med);
+    letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;
+    transition: color var(--dur) var(--ease); }
+  /* hover: varredura plum; on-accent sobre accent-strong passa AA nos 2 temas */
+  .work-row:hover { background: var(--accent-strong); }
+  .work-row:hover .work-row__num, .work-row:hover .work-row__title,
+  .work-row:hover .work-row__desc, .work-row:hover .work-row__ctx,
+  .work-row:hover .work-row__year, .work-row:hover .work-row__soon { color: var(--on-accent); }
+  .work-row__tags { display: flex; flex-wrap: wrap; gap: 0; margin-top: 14px; }
+
+  /* ── ABOUT (assimétrico, statement grande) ── */
+  .about { padding: clamp(64px, 10vh, 120px) 0; display: grid; gap: clamp(40px, 6vw, 80px); }
+  @media (min-width: 900px) { .about { grid-template-columns: 1.25fr .75fr; align-items: start; } }
+  .about__statement { font-family: var(--font-display); font-weight: var(--w-light);
+    font-size: clamp(24px, 3.4vw, 48px); line-height: 1.18; letter-spacing: -.02em; color: var(--text);
+    margin-top: 22px; max-width: 22ch; }
+  .about__statement em { font-style: italic; color: var(--accent); }
+  .about-photo { width: 100%; aspect-ratio: 4/5; background: var(--bg-raised);
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 28px; }
+  .about-photo span { font-family: var(--font-body); font-size: 10px; font-weight: var(--w-reg);
+    letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+  .about__bio { font-family: var(--font-body); font-size: 15px; font-weight: var(--w-light);
+    color: var(--text-2); line-height: 1.85; }
+  .about__bio strong { color: var(--text); font-weight: var(--w-med); }
+  .cv-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px;
+    font-family: var(--font-body); font-size: 12px; font-weight: var(--w-med); color: var(--text-2);
+    letter-spacing: .06em; text-transform: uppercase; transition: color var(--dur) var(--ease); }
+  .cv-link:hover { color: var(--accent-text); }
+  .cv-link::before { content: ''; width: 18px; height: 1px; background: currentColor; }
+
+  /* ── CTA PANEL (plum full-bleed) ── */
+  .cta-panel { padding: clamp(80px, 14vh, 176px) 0; }
+  .cta-panel__eyebrow { font-family: var(--font-body); font-size: 11px; font-weight: var(--w-med);
+    letter-spacing: .14em; text-transform: uppercase; color: var(--on-accent); }
+  .cta-panel__title { font-family: var(--font-display); font-weight: var(--w-bold);
+    font-size: clamp(44px, 9vw, 132px); line-height: .92; letter-spacing: -.03em; color: var(--on-accent);
+    margin: 28px 0 clamp(40px, 6vw, 72px); max-width: 12ch; }
+  .cta-panel__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 48px; }
+  .cta-panel__email { font-family: var(--font-display); font-weight: var(--w-light);
+    font-size: clamp(22px, 3.6vw, 48px); letter-spacing: -.02em; color: var(--on-accent);
+    border-bottom: 2px solid color-mix(in srgb, var(--on-accent) 35%, transparent); padding-bottom: 4px;
+    transition: border-color var(--dur) var(--ease); }
+  .cta-panel__email:hover { border-color: var(--on-accent); }
+  .cta-panel__li { font-family: var(--font-body); font-size: 12px; font-weight: var(--w-med);
+    letter-spacing: .1em; text-transform: uppercase; color: var(--on-accent); }
+  .cta-panel__li::after { content: ' ↗'; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .work-row { grid-template-columns: clamp(40px, 12vw, 60px) 1fr; }
+    .work-row__meta { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center;
+      justify-content: flex-start; gap: 12px; text-align: left; margin-top: 4px; }
+    .work-row__desc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+<nav class="site-nav" aria-label="Principal">
+  <a class="nav-logo" href="/" aria-label="Nicole Karolyne — início">Nicole Karolyne</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#work">Trabalhos</a>
+      <a href="#about">Sobre</a>
+      <a href="#contact">Contato</a>
+    </div>
+    <button class="theme-toggle" data-theme-toggle type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+      <span class="theme-toggle__icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- ════════ HERO ════════ -->
+<header class="hero wide" aria-labelledby="hero-title">
+  <div class="hero__top">
+    <p class="eyebrow eyebrow--accent eyebrow--rule">Content Designer · UX Writer</p>
+    <p class="hero__avail"><span class="dot" aria-hidden="true"></span>Disponível para projetos</p>
+  </div>
+
+  <h1 class="hero__title" id="hero-title">Clareza é uma <em>escolha</em> de design.</h1>
+
+  <div class="hero__foot">
+    <p class="hero__sub">Content Designer na Lojas Renner. Da microcopy ao fluxo completo — linguagem que orienta, não que atrapalha.</p>
+    <a class="cta-arrow" href="#work">
+      <span class="cta-arrow__line" aria-hidden="true"></span>
+      Ver trabalhos
+    </a>
+  </div>
+</header>
+
+<!-- ════════ WORK ════════ -->
+<section id="work" class="work wide" aria-labelledby="work-heading">
+  <div class="work__head">
+    <h2 class="eyebrow" id="work-heading">Trabalhos selecionados</h2>
+    <span class="eyebrow">2022 — 2026</span>
+  </div>
+
+  <!-- 01 — Lojas Renner -->
+  <article class="work-row" data-reveal>
+    <span class="work-row__num" aria-hidden="true">01</span>
+    <div class="work-row__body">
+      <h3 class="work-row__title">Tom de Voz e Vocabulário Controlado para o ecossistema digital da Renner</h3>
+      <p class="work-row__desc">Sistema de linguagem cross tribos — Manuais de Tom e Voz, Glossário e Vocabulário Controlado — validado por testes de compreensão.</p>
+      <div class="work-row__tags" aria-label="Disciplinas">
+        <span class="tag">Tom e Voz</span><span class="tag">Content Design</span><span class="tag">Testes</span>
+      </div>
+    </div>
+    <div class="work-row__meta">
+      <span class="work-row__ctx">Renner · App</span>
+      <span class="work-row__year">2024 — hoje</span>
+      <span class="work-row__soon">Em breve</span>
+    </div>
+  </article>
+
+  <!-- 02 — Compass.uol -->
+  <article class="work-row" data-reveal>
+    <span class="work-row__num" aria-hidden="true">02</span>
+    <div class="work-row__body">
+      <h3 class="work-row__title">Guia de Redação e otimização de copy para os produtos digitais da Renner</h3>
+      <p class="work-row__desc">Construção do Guia de Redação e otimização orientada por dados e testes, alinhada à identidade da marca.</p>
+      <div class="work-row__tags" aria-label="Disciplinas">
+        <span class="tag">UX Writing</span><span class="tag">Guia de Redação</span><span class="tag">Estratégia</span>
+      </div>
+    </div>
+    <div class="work-row__meta">
+      <span class="work-row__ctx">Compass · Digital</span>
+      <span class="work-row__year">2022 — 2024</span>
+      <span class="work-row__soon">Em breve</span>
+    </div>
+  </article>
+
+  <!-- 03 — SX / Santander -->
+  <article class="work-row" data-reveal>
+    <span class="work-row__num" aria-hidden="true">03</span>
+    <div class="work-row__body">
+      <h3 class="work-row__title">Tom de voz humanizado para o atendimento do Santander</h3>
+      <p class="work-row__desc">Definição e implementação do tom de voz e padronização de roteiros telefônicos — comunicações claras, empáticas e humanizadas.</p>
+      <div class="work-row__tags" aria-label="Disciplinas">
+        <span class="tag">Dialogue Design</span><span class="tag">Tom de Voz</span><span class="tag">Conversational</span>
+      </div>
+    </div>
+    <div class="work-row__meta">
+      <span class="work-row__ctx">Santander · Atendimento</span>
+      <span class="work-row__year">2022</span>
+      <span class="work-row__soon">Em breve</span>
+    </div>
+  </article>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about" class="about wide" aria-labelledby="about-heading">
+  <div>
+    <p class="eyebrow eyebrow--accent" id="about-heading">Sobre</p>
+    <p class="about__statement">Professora por formação, cheguei ao design de conteúdo pela linguagem. Hoje desenho <em>experiências cross tribos</em> na Lojas Renner — dos Manuais de Tom e Voz aos microtextos que guiam a pessoa usuária.</p>
+  </div>
+  <div>
+    <div class="about-photo" aria-hidden="true"><span>Foto</span></div>
+    <p class="about__bio">Com <strong>3 anos no varejo digital</strong>, atuo de forma colaborativa e estratégica — aplicando Content First e prezando por conteúdo acessível que inclua todas as pessoas. Pós-graduada em <strong>UX Design pela PUCRS</strong>, inglês C1.</p>
+    <ul class="skills mt-24" aria-label="Competências">
+      <li class="skill">Content Design</li>
+      <li class="skill">UX Writing</li>
+      <li class="skill">Tom e Voz</li>
+      <li class="skill">Microcopy</li>
+      <li class="skill">Vocabulário Controlado</li>
+      <li class="skill">Estratégia de Conteúdo</li>
+      <li class="skill">Arquitetura de Informação</li>
+      <li class="skill">Dialogue Design</li>
+      <li class="skill">Conteúdo Acessível</li>
+      <li class="skill">Figma</li>
+      <li class="skill">Inglês C1</li>
+    </ul>
+    <a class="cv-link" href="CV Nicole.pdf" target="_blank" rel="noopener">Baixar CV</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════ CONTACT (painel plum full-bleed) ════════ -->
+<section id="contact" class="cta-panel panel-accent" aria-labelledby="contact-heading" data-reveal>
+  <div class="wide">
+    <p class="cta-panel__eyebrow">Contato</p>
+    <h2 class="cta-panel__title" id="contact-heading">Vamos trabalhar juntos?</h2>
+    <div class="cta-panel__row">
+      <a class="cta-panel__email" href="mailto:nkarolyneg@gmail.com">nkarolyneg@gmail.com</a>
+      <a class="cta-panel__li" href="https://www.linkedin.com/in/nicole-karolyne-gomes/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+  <span class="footer-copy">© 2025 Nicole Karolyne Gomes</span>
+  <span class="footer-tag">Content Designer · UX Writer</span>
+</footer>
+
+<script>
+/* Motion progressivo — só com movimento permitido. Sem JS / reduced-motion = estático. */
+/* Theme toggle — persiste escolha, atualiza aria + theme-color */
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('[data-theme-toggle]');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    if (btn) btn.setAttribute('aria-pressed', String(t === 'dark'));
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#141019' : '#FAF8F5');
+  }
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if (btn) btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+
+/* Motion progressivo — só com movimento permitido. Sem JS / reduced-motion = estático. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-motion');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
