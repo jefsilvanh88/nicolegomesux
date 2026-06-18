@@ -1,7 +1,8 @@
 # Nicole Karolyne Gomes — portfólio
-# TODO: confirme o domínio real na linha Sitemap abaixo.
+# STAGING: site em preview no GitHub Pages, ainda NÃO indexável.
+# Ao comprar o domínio e publicar: trocar para "Allow: /" + reativar o Sitemap,
+# e remover o meta noindex das páginas.
 User-agent: *
-Allow: /
-Disallow: /case-blocks.html
+Disallow: /
 
-Sitemap: https://nicolekarolyne.com.br/sitemap.xml
+# Sitemap: https://SEU-DOMINIO/sitemap.xml
